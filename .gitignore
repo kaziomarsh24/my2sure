@@ -3,7 +3,6 @@
 /public/storage
 /storage/*.key
 /vendor
-.env
 .envlocal
 .env.backup
 .phpunit.result.cache
@@ -16,3 +15,4 @@ yarn-error.log
 *.zip
 error_log
 
+config.bat
