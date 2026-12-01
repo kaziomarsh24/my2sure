@@ -26,9 +26,9 @@
                 <label>Price</label>
                 <input type="number"   class="form-control" name="price" required>
               </div>
-              <div class="form-group col-md-6">
+              <div class="form-group col-md-12">
                 <label>Description</label>
-                <input type="text"   class="form-control" name="description" required>
+                <textarea class="form-control" name="description" rows="4" required></textarea>
               </div>
                <div class="form-group col-md-6">
                 <label>Product Logo</label>

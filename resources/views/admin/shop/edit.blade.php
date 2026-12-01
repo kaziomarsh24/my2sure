@@ -28,9 +28,9 @@
                 <label>Price</label>
                 <input type="number" value="{{$objData->price}}" class="form-control" name="price" required>
               </div>
-              <div class="form-group col-md-6">
+              <div class="form-group col-md-12">
                 <label>Description</label>
-                <input type="text" value="{{$objData->description}}" class="form-control" name="description" required>
+                <textarea class="form-control" name="description" rows="4" required>{{$objData->description}}</textarea>
               </div>
 
               <div class="form-group col-md-6">

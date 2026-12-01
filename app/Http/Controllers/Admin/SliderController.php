@@ -7,6 +7,7 @@ use App\slider;
 use App\lottery;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
+use KaziOmar\SmartUpload\Facades\Upload;
 
 class SliderController extends Controller
 {
@@ -91,28 +92,26 @@ class SliderController extends Controller
      */
     public function store(Request $request)
     {
+        $request->validate([
+            'image' => 'required|image',
+        ]);
 
-        $reqFields = ['image' ];
-        $inputData      = $request->all($reqFields);
-        $PictureName = rand(10,100);
-        if($request->has('image'))
-        {
-            $file = $request->file('image');
-            $destinationPath = 'uploads';
-            $file->move($destinationPath,$PictureName);
-            $inputData['image']   = $PictureName;
-        }
         DB::beginTransaction();
-
         $obj = new slider();
-        $obj->image=$PictureName;
-        $obj->link=$request->link;
+        if ($request->hasFile('image')) {
+            $uploaded = Upload::file($request->file('image'))
+                ->toWebp(90)
+                ->scaleDown(1400, 1400)
+                ->variants(['thumb' => [600, 600]])
+                ->save();
+            $obj->image = $uploaded->path;
+        }
+        $obj->link = $request->link;
         $obj->save();
 
         DB::commit();
 
         return redirect()->route('admin.slider.index');
-
     }
 
 
@@ -124,25 +123,19 @@ class SliderController extends Controller
      */
     public function update(Request $request)
     {
-        $reqFields = ['image'];
-        $inputData = $request->all($reqFields);
-
         $objData = slider::findOrFail($request->id);
-        if(empty($objData))
-        {
-            throw new \Exception("Data Not Found ", 1);
-        }
+
         DB::beginTransaction();
-        $PictureName            = rand(10,100);
-        if($request->has('image'))
-        {
-            $file = $request->file('image');
-            $destinationPath = 'uploads';
-            $file->move($destinationPath,$PictureName);
-            $objData->image   = $PictureName;
+        if ($request->hasFile('image')) {
+            $uploaded = Upload::file($request->file('image'))
+                ->toWebp(90)
+                ->scaleDown(1400, 1400)
+                ->variants(['thumb' => [600, 600]])
+                ->save();
+            $objData->image = $uploaded->path;
         }
 
-        $objData->link=$request->link;
+        $objData->link = $request->link;
         $objData->save();
         DB::commit();
         return redirect()->route('admin.slider.index');
